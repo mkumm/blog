@@ -8,6 +8,29 @@ status: 'Just for fun'
 order: 3
 ---
 
-An 8-bit video poker game with 4 different payout themes, each with payout-specific Expected Values based on your hold cards and bet. I had a lot of fun building it, and it's for sure my go-to video poker game online.
+## Why I Built It
 
-Displaying the EV of your hold cards gives instant feedback on whether a hold raises or lowers your expected payout — higher is better.
+I like video poker, and I wanted a version that shows you the math while you play. I had a lot of fun building it, and it's for sure my go-to video poker game online.
+
+## Dealt
+
+[Dealt](/dealt/) is an 8-bit video poker game that runs entirely in your browser. You start with 100 credits, bet 1 to 5 a hand, and play until you're bored or broke. No account, no real money.
+
+There are four games to choose from, each with its own payouts:
+
+- **9/6 Jacks or Better**
+- **8/5 Jacks or Better**
+- **Bonus**
+- **Double Bonus**
+
+The numbers in the first two are what a full house and a flush pay. That one-credit difference is the whole difference between the two games.
+
+As you choose which cards to hold, the Expected Value (EV) updates to show what that hold is worth on average for your bet. Higher is better, so you can try a few holds and see which one wins before you draw. Click the pay table during a hand and it switches from payouts to the chance of making each hand, then to the odds.
+
+On a keyboard, 1–5 hold cards and the space bar deals and draws.
+
+## What I Learned
+
+You don't need a clever formula for the EV. The game plays out every possible draw and averages the results. Hold one card and that's 178,365 combinations, which a browser handles just fine. Hold nothing and it jumps to more than 1.5 million, so that one case uses a pre-calculated average instead. That's why you'll see a `~` in front of it.
+
+It's one page of plain JavaScript with no server behind it, and most of it came together over two days in April 2026.

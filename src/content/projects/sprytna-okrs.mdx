@@ -9,6 +9,26 @@ status: 'Active'
 order: 4
 ---
 
-A small, focused tool: objectives, key results, weekly check-ins, a simple 0–1 score. No start/target/current-value math, no status field to remember to update — the score you give a key result *is* the color you see.
+## Why I Built It
 
-Built with Phoenix and LiveView, deployed to Fly.io. Currently in private beta, free while we build out more features.
+I was launching a side project with a friend, and we decided to use OKRs (Objectives and Key Results). I was happy enough with a shared document, but my friend wanted something more robust. Most of the tools we looked at were more complicated than what we were trying to track, so we built our own. The first version took about 6 hours. There's more on that in [Quick Detour To Build Sprytna OKRs](/writing/quick-detour-to-build-sprytna-okrs/).
+
+## Sprytna OKRs
+
+[Sprytna OKRs](https://sprytnaokrs.com) follows one simple loop: plan the quarter, check in weekly, close it out, repeat.
+
+- **One score per key result** — A number from 0 to 1, and the score you give *is* the color you see: green from 0.7, yellow from 0.4, red below that. There is no status field to remember to update.
+- **Weekly check-ins** — Update the score and leave a note, so your team knows the story behind the number.
+- **Owners** — An objective or key result can have a name next to it.
+- **Tasks** — A basic list with owners and due dates, linked to the key results they support. It's there to catch the todos that come out of a check-in, not to replace your project management tool.
+- **Closing a cycle** — You choose which objectives and key results move into the next quarter. They keep their current score, and past cycles stay available to look back on.
+
+Changes show up live for everyone on the team, and you can download the current cycle as Markdown. It's in private beta, and free while we build out more features.
+
+## What I Learned
+
+Leaving things out takes work. An early version tracked start, target, and current values for every key result, and we threw it out. It meant entering progress in more than one place and didn't tell us anything the score didn't.
+
+Using it changes what you build next. Closing a quarter originally carried unfinished work forward automatically. Now nothing moves unless you pick it, so every objective in the new quarter is there because someone chose it.
+
+It's built with Phoenix and LiveView. It started on Fly.io and now runs on Vultr.

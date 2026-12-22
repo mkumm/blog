@@ -8,11 +8,35 @@ status: 'Active'
 order: 5
 ---
 
-No drafting, no weekly lineups — just skin in the game each week. Sprytna Leagues run in two modes:
+## Why I Built It
 
-1. **Classic** — Pick your favorite team for the season. Each week, guess the score you think they'll finish with. Guess under (or exactly) what they scored and you get points equal to your guess — nail it exactly and you double it. Guess over and you get zero for the week. The strategy shifts all season: play it safe with a lead, or go big to catch up.
-2. **Multi-team** — The league sets the number of weeks and how many teams each player picks. Same scoring as Classic, just more of it — even a single-week league where everyone picks every team.
+We prototyped this last season with just the two of us and had a blast. That version was a scoreboard I edited by hand every week. I wanted to see how it plays with more people and more leagues running at once, and that needed a real application.
 
-Each league has a live score tracker for your picks, plus a projected score per team from [the odds API](https://the-odds-api.com), so you can make confident picks even with minimal football knowledge.
+## Sprytna League
 
-We prototyped this last year with just the two of us and had a blast — excited to see how it plays with more people and more leagues running at once.
+No drafting, no weekly lineups. Pick an NFL team and call how many points they'll score:
+
+- **They reach your number** — you get the points you called.
+- **They hit it exactly** — your points double.
+- **They fall short** — you get zero.
+
+Call 24 and your team scores 31, you get 24. They score exactly 24, you get 48. They score 20, you get nothing. The strategy shifts all season: play it safe with a lead, or go big to catch up.
+
+Whoever runs the league is the Commissioner, and they choose how it plays:
+
+1. **Locked team** — Pick one team at the start and keep it for the whole league. You only guess the score each week.
+2. **Fresh picks every week** — Choose new teams each week, up to a limit the Commissioner sets.
+
+Either one can run for a single week, a full season, or anything in between.
+
+Picks stay hidden until the week's deadline, then everyone's are revealed at once. On game day a scoreboard tracks every pick as the scores come in. Each team also has a projected score based on [the odds API](https://the-odds-api.com), so you can make confident picks even with minimal football knowledge. Forget to pick and the app makes a random one for you, unless you turn that off. When the league ends, the champion gets a trophy for their profile.
+
+[Sprytna League](https://sprytnaleague.com) is free to play and in private beta. Request an invite if you'd like to run a league with your friends.
+
+## What I Learned
+
+A simple game still has a lot of rules. The scoring fits in three lines. The rest is deciding what happens around it: a team on a bye week, a missed deadline, a tie for first place. The random picks are a good example. They deliberately ignore the projected scores, so forgetting to pick is never a better strategy than playing.
+
+A deadline helps. The first commit was August 17, 2026, and the NFL season started a few weeks later whether I was ready or not.
+
+It's built with Elixir, Phoenix, and LiveView, which suits a game where the fun part is watching the standings move.
