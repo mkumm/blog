@@ -1,6 +1,6 @@
 ---
 title: 'Sprytna Cards'
-tagline: 'A slightly smarter NFC business card.'
+tagline: 'A slightly smarter NFC business card. One card, a different destination for every occasion.'
 heroImage: '../../assets/writing/hero-hello-sprytna.png'
 liveUrl: 'https://sprytna.cards'
 liveLabel: 'Visit site'
@@ -9,6 +9,29 @@ status: 'Active'
 order: 6
 ---
 
-Tap or scan a card to view a profile and download a vCard. Each user can hold multiple cards and multiple profiles, switching which one is visible on a tap — handy for a conference badge one day and a personal profile the next.
+## Why I Built It
 
-Built solo with Elixir/Phoenix/LiveView over about 3 months of nights and weekends.
+I had just bought a conference ticket, and someone from work suggested I get one of those digital business cards. I had never heard of them. After a little research I figured I could build something similar for about what it would cost me to buy one.
+
+The first prototype was a $7 pack of writable NFC cards, a $3 phone app to write to them, and a single web page with a vCard download. It took about 5 hours, and the tap was fun enough to keep going. The full story of those first three months is in [Hello Sprytna Cards](/writing/hello-sprytna-cards/).
+
+## Sprytna Cards
+
+[Sprytna.cards](https://sprytna.cards) lets you decide what happens when someone taps your card or scans its QR code. The card itself never changes, only where it sends people. It can be a profile with your vCard at a conference, your LinkedIn at a meetup, and your Instagram with friends. You switch it from your dashboard, and the person tapping doesn't need an app.
+
+- **Profiles** — A page with your photo, logo, links, and a "save to contacts" download. Keep one for work and one for everything else.
+- **Direct links** — Skip the profile and send a tap straight to any URL.
+- **Virtual cards** — A QR code on your phone, for when the physical card is at home.
+- **Connections** — People can share their details back from your profile. They land in one inbox where you can add where you met, notes, and a follow-up date. New ones arrive in a daily email summary, and you can export everything to CSV or save a person as a vCard.
+
+Bring your own NFC card, or order one from us. An account is $5 a year. There is no password either; you log in with a link sent to your email.
+
+Privacy matters here too. A tap records the time and the browser's user agent, never a location. There are no ad trackers, and we use [Plausible](https://plausible.io/) for cookie-free visitor stats.
+
+## What I Learned
+
+People don't use the thing the way you pictured it. I built a profile page. Some of the first friends and family to get a card didn't want one; they just wanted a tap to open their Calendly or Instagram. Others cared more about collecting contact details than giving theirs out. Direct links came from the first group, and Connections from the second.
+
+The tap was the easy part. Most of the work has been everything around it: sign-up, payments, renewals, email, image storage, an admin section, and keeping bots from being counted as taps. Even a $5 subscription needs an answer for what happens when someone forgets to renew. (They get a 30-day grace period. After that their cards and profiles go offline, and renewing brings everything back as it was.)
+
+It started as a three-month project of nights and weekends in 2025, and I'm still working on it. It's built with Elixir, Phoenix, and LiveView. It began on Fly.io and moved to Vultr in September 2026.
